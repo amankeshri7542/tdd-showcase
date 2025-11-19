@@ -1,26 +1,26 @@
 TDD Showcase: Table-Driven Testing in Next.js
 
-1. Overview & Scope
+1. Overview & Purpose
 
-This project demonstrates a robust testing architecture for Next.js applications using Jest and React Testing Library.
+This document defines the testing standards and architecture for the tdd-showcase project. It demonstrates a robust Table-Driven Development (TDD) pattern using Jest and React Testing Library.
 
-The primary objective is to showcase Table-Driven Development (TDD), separating test data (scenarios) from test execution logic to ensure scalability and maintainability.
+The purpose of this repository is to serve as a reference implementation for separating test data (scenarios) from execution logic to ensure scalability.
 
 Audience: Engineering Team, QA, and Maintainers.
 
-2. Tech Stack
+2. Standards
 
-Framework: Next.js 14 (App Router)
+This project enforces the following testing standards:
 
-Language: TypeScript
+TDD Cycle: Developers must follow the Red-Green-Refactor cycle (write failing tests first).
 
-Testing: Jest, React Testing Library, ts-node
+Table-Driven Pattern: Tests must be defined as arrays of scenarios (testCases) rather than individual it() blocks.
 
-Pattern: Table-Driven TDD (Arrays/Loops over manual blocks)
+Integration: API routes should be tested using NextRequest mocks to verify HTTP status codes.
 
-3. TDD Implementation Strategy
+Isolation: Logic unit tests must not depend on UI components.
 
-We adhere to the Red-Green-Refactor cycle using a strict Table-Driven approach.
+3. Implementation Strategy
 
 3.1 Logic Layer (Unit Tests)
 
@@ -38,18 +38,32 @@ Strategy: Visual states (Red/Green text) are verified by injecting prop variatio
 
 Location: app/api/hello/route.ts
 
-Strategy: NextRequest mocking is used to iterate through HTTP status code scenarios (200 vs 400) defined in a config array.
+Strategy: Iterates through HTTP status code scenarios (200 vs 400) defined in a config array.
 
-4. Getting Started
+4. Do's and Don'ts
 
-4.1 Installation
+Do's
+
+Do define a testCases array for every test suite.
+
+Do use descriptive id and scenario keys for debugging clarity.
+
+Do use npm test to verify all suites pass before pushing.
+
+Don'ts
+
+Don't write repetitive manual it() blocks for similar test cases.
+
+Don't mix logic testing inside UI component tests.
+
+5. Getting Started
+
+5.1 Installation
 
 npm install
 
 
-4.2 Running Tests
-
-Run the full test suite:
+5.2 Running Tests
 
 npm test
 
@@ -59,14 +73,3 @@ Expected Output:
 PASS  __tests__/discount.test.ts
 PASS  __tests__/PriceTag.test.tsx
 PASS  __tests__/api.hello.test.ts
-
-
-5. Standards Compliance
-
-This project follows Qotbit's engineering standards:
-
-Strict TDD: Tests defined before implementation.
-
-Scalable Tests: No repetitive it() blocks; loops are used.
-
-Type Safety: Full TypeScript support for all tests.
