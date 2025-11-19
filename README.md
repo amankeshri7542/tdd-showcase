@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+TDD Showcase: Table-Driven Testing in Next.js
 
-## Getting Started
+1. Overview & Scope
 
-First, run the development server:
+This project demonstrates a robust testing architecture for Next.js applications using Jest and React Testing Library.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+The primary objective is to showcase Table-Driven Development (TDD), separating test data (scenarios) from test execution logic to ensure scalability and maintainability.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Audience: Engineering Team, QA, and Maintainers.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+2. Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Framework: Next.js 14 (App Router)
 
-## Learn More
+Language: TypeScript
 
-To learn more about Next.js, take a look at the following resources:
+Testing: Jest, React Testing Library, ts-node
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Pattern: Table-Driven TDD (Arrays/Loops over manual blocks)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. TDD Implementation Strategy
 
-## Deploy on Vercel
+We adhere to the Red-Green-Refactor cycle using a strict Table-Driven approach.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3.1 Logic Layer (Unit Tests)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Location: app/utils/discount.ts
+
+Strategy: Business logic is validated against an array of user scenarios (Standard, Premium, Employee).
+
+3.2 UI Layer (Component Tests)
+
+Location: app/components/PriceTag.tsx
+
+Strategy: Visual states (Red/Green text) are verified by injecting prop variations defined in a test case array.
+
+3.3 API Layer (Integration Tests)
+
+Location: app/api/hello/route.ts
+
+Strategy: NextRequest mocking is used to iterate through HTTP status code scenarios (200 vs 400) defined in a config array.
+
+4. Getting Started
+
+4.1 Installation
+
+npm install
+
+
+4.2 Running Tests
+
+Run the full test suite:
+
+npm test
+
+
+Expected Output:
+
+PASS  __tests__/discount.test.ts
+PASS  __tests__/PriceTag.test.tsx
+PASS  __tests__/api.hello.test.ts
+
+
+5. Standards Compliance
+
+This project follows Qotbit's engineering standards:
+
+Strict TDD: Tests defined before implementation.
+
+Scalable Tests: No repetitive it() blocks; loops are used.
+
+Type Safety: Full TypeScript support for all tests.
