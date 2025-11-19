@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+TDD Showcase: Table-Driven Testing in Next.js
 
-## Getting Started
+1. Overview & Purpose
 
-First, run the development server:
+This document defines the testing standards and architecture for the tdd-showcase project. It demonstrates a robust Table-Driven Development (TDD) pattern using Jest and React Testing Library.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+The purpose of this repository is to serve as a reference implementation for separating test data (scenarios) from execution logic to ensure scalability.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Audience: Engineering Team, QA, and Maintainers.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+2. Standards
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This project enforces the following testing standards:
 
-## Learn More
+TDD Cycle: Developers must follow the Red-Green-Refactor cycle (write failing tests first).
 
-To learn more about Next.js, take a look at the following resources:
+Table-Driven Pattern: Tests must be defined as arrays of scenarios (testCases) rather than individual it() blocks.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Integration: API routes should be tested using NextRequest mocks to verify HTTP status codes.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Isolation: Logic unit tests must not depend on UI components.
 
-## Deploy on Vercel
+3. Implementation Strategy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+3.1 Logic Layer (Unit Tests)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Location: app/utils/discount.ts
+
+Strategy: Business logic is validated against an array of user scenarios (Standard, Premium, Employee).
+
+3.2 UI Layer (Component Tests)
+
+Location: app/components/PriceTag.tsx
+
+Strategy: Visual states (Red/Green text) are verified by injecting prop variations defined in a test case array.
+
+3.3 API Layer (Integration Tests)
+
+Location: app/api/hello/route.ts
+
+Strategy: Iterates through HTTP status code scenarios (200 vs 400) defined in a config array.
+
+4. Do's and Don'ts
+
+Do's
+
+Do define a testCases array for every test suite.
+
+Do use descriptive id and scenario keys for debugging clarity.
+
+Do use npm test to verify all suites pass before pushing.
+
+Don'ts
+
+Don't write repetitive manual it() blocks for similar test cases.
+
+Don't mix logic testing inside UI component tests.
+
+5. Getting Started
+
+5.1 Installation
+
+npm install
+
+
+5.2 Running Tests
+
+npm test
+
+
+Expected Output:
+
+PASS  __tests__/discount.test.ts
+PASS  __tests__/PriceTag.test.tsx
+PASS  __tests__/api.hello.test.ts
